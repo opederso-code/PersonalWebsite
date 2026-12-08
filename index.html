@@ -1064,6 +1064,32 @@
     /* Bjärke title highlights to the wordmark pink on hover */
     #btn-bjarke { transition: color 0.2s ease; }
     #btn-bjarke:hover, #btn-bjarke:focus-visible { color: #d51c8b; opacity: 1; }
+
+    /* Bjärke page: pink description (left) + zoomed-out wearbjarke.com scrolling (right) */
+    .bjarke-layout {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 5vw; padding: 0 5vw;
+    }
+    .bjarke-copy { flex: 1 1 0; max-width: 34vw; color: #d51c8b; font-family: 'Satoshi', sans-serif; }
+    .bjarke-copy h2 { font-weight: 400; font-size: clamp(28px, 3.4vw, 56px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 20px; }
+    .bjarke-copy p { font-size: clamp(14px, 1.15vw, 18px); line-height: 1.5; margin: 0 0 14px; }
+    .bjarke-site {
+      --bw: min(38vw, 62vh); flex: 0 0 auto; width: var(--bw); aspect-ratio: 4 / 5;
+      overflow: hidden; border-radius: 10px; background: #fff;
+      border: 1px solid rgba(0,0,0,0.12); box-shadow: 0 18px 50px rgba(0,0,0,0.10);
+    }
+    .bjarke-site img { display: block; width: 100%; height: auto; animation: bjarkeScroll 32s ease-in-out infinite alternate; will-change: transform; }
+    @keyframes bjarkeScroll {
+      0%, 6% { transform: translateY(0); }
+      94%, 100% { transform: translateY(calc(-100% + (var(--bw) * 1.25))); }
+    }
+    @media (prefers-reduced-motion: reduce) { .bjarke-site img { animation: none; } }
+    @media (max-width: 800px) {
+      .bjarke-layout { flex-direction: column; justify-content: center; padding: 70px 6vw 0; gap: 24px; }
+      .bjarke-copy { max-width: none; flex: 0 0 auto; }
+      .bjarke-site { --bw: min(70vw, 40vh); }
+    }
   </style>
 </head>
 <body>
@@ -1196,6 +1222,16 @@
 
   <div class="page project-page" id="page-bjarke">
     <span class="back-btn project-back" role="button" tabindex="0" aria-label="Go back">← Back</span>
+    <div class="bjarke-layout">
+      <div class="bjarke-copy">
+        <h2>Placeholder headline for the Bjärke project</h2>
+        <p>Placeholder description. A short overview of what Bjärke is, who it is for and what the project set out to do will go here.</p>
+        <p>Placeholder second paragraph about the goals, the process and the outcome.</p>
+      </div>
+      <div class="bjarke-site" aria-label="wearbjarke.com scrolling">
+        <img src="bjarke-site-scroll.webp" alt="The wearbjarke.com website, zoomed out and scrolling from top to bottom" decoding="async" />
+      </div>
+    </div>
   </div>
 
   <div class="page project-page" id="page-oakley">
