@@ -1059,10 +1059,37 @@
       color: #fff; line-height: 1; white-space: nowrap;
     }
 
-    /* ── Bjärke project page: just the landing page ───── */
+    /* ── Bjärke project page: blank for now ───── */
     #page-bjarke { background: #fff; overflow: hidden; }
-    .bjarke-shot { display: block; width: 100%; height: 100%; cursor: pointer; }
-    .bjarke-shot img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
+    /* Bjärke title highlights to the wordmark pink on hover */
+    #btn-bjarke { transition: color 0.2s ease; }
+    #btn-bjarke:hover, #btn-bjarke:focus-visible { color: #d51c8b; opacity: 1; }
+
+    /* Bjärke page: pink description (left) + zoomed-out wearbjarke.com scrolling (right) */
+    .bjarke-layout {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      gap: 6vw; padding: 0 5vw;
+    }
+    .bjarke-copy { flex: 0 1 30vw; max-width: 30vw; color: #d51c8b; font-family: 'Satoshi', sans-serif; }
+    .bjarke-copy h2 { font-weight: 400; font-size: clamp(28px, 3.4vw, 56px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 20px; }
+    .bjarke-copy p { font-size: clamp(14px, 1.15vw, 18px); line-height: 1.5; margin: 0 0 14px; }
+    .bjarke-site {
+      --bw: min(44vw, 70vh); flex: 0 0 auto; width: var(--bw); aspect-ratio: 14 / 15;
+      overflow: hidden; border-radius: 10px; background: #fff;
+      border: 1px solid rgba(0,0,0,0.12); box-shadow: 0 18px 50px rgba(0,0,0,0.10);
+    }
+    .bjarke-site img { display: block; width: 100%; height: auto; animation: bjarkeScroll 32s ease-in-out infinite alternate; will-change: transform; }
+    @keyframes bjarkeScroll {
+      0%, 6% { transform: translateY(0); }
+      94%, 100% { transform: translateY(calc(-100% + (var(--bw) * 1.0714))); }
+    }
+    @media (prefers-reduced-motion: reduce) { .bjarke-site img { animation: none; } }
+    @media (max-width: 800px) {
+      .bjarke-layout { flex-direction: column; justify-content: center; padding: 70px 6vw 0; gap: 24px; }
+      .bjarke-copy { max-width: none; flex: 0 0 auto; }
+      .bjarke-site { --bw: min(70vw, 40vh); }
+    }
   </style>
 </head>
 <body>
@@ -1106,6 +1133,7 @@
         <div class="gallery-card" id="bjarkeCard">
           <img src="bjarke-landing.webp" class="active" alt="The Bjärke landing page: navigation, tagline and the large pink Bjärke wordmark" style="object-fit: contain; background: #fff;" decoding="async" />
           <img src="bjarke-reserve.webp" alt="Bjärke reservation section: Safety has never been so chic, with a launch invite sign-up form" style="object-fit: contain; background: #fff;" loading="lazy" decoding="async" />
+          <img src="bjarke-hero.webp" alt="A gold hammered Bjärke pendant with a garnet, worn on a brown cord with a burgundy lace-trim top" loading="lazy" decoding="async" />
         </div>
         <span class="hover-hint">Click to scroll or the underlined text to learn more</span>
         <div class="meta-row">
@@ -1194,9 +1222,15 @@
 
   <div class="page project-page" id="page-bjarke">
     <span class="back-btn project-back" role="button" tabindex="0" aria-label="Go back">← Back</span>
-    <a class="bjarke-shot" href="https://www.wearbjarke.com/" target="_blank" rel="noopener" aria-label="Open wearbjarke.com">
-      <img src="bjarke-hero.webp" alt="A gold hammered Bjärke pendant with a garnet, worn on a brown cord with a burgundy lace-trim top" decoding="async" />
-    </a>
+    <div class="bjarke-layout">
+      <div class="bjarke-copy">
+        <h2>Bjärke: A case study in low stakes product marketing and validation</h2>
+        <p>Founded during a marketing and product-validation incubator class, Bjärke is an AI-powered safety pendant targeted toward women to keep them safe on the walk home, the solo rideshare, and the night out. Utilizing the novelty of computer vision and machine learning, it notices on its own when something feels wrong, with no button to press and no phone to unlock, then records the moment as evidence and alerts someone you trust with your live location.</p>
+      </div>
+      <div class="bjarke-site" aria-label="wearbjarke.com scrolling">
+        <img src="bjarke-site-scroll.webp" alt="The wearbjarke.com website, zoomed out and scrolling from top to bottom" decoding="async" />
+      </div>
+    </div>
   </div>
 
   <div class="page project-page" id="page-oakley">
