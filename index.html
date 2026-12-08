@@ -1105,6 +1105,7 @@
       <div class="left-card">
         <div class="gallery-card" id="bjarkeCard">
           <img src="bjarke-landing.webp" class="active" alt="The Bjärke landing page: navigation, tagline and the large pink Bjärke wordmark" style="object-fit: contain; background: #fff;" decoding="async" />
+          <img src="bjarke-reserve.webp" alt="Bjärke reservation section: Safety has never been so chic, with a launch invite sign-up form" style="object-fit: contain; background: #fff;" loading="lazy" decoding="async" />
         </div>
         <span class="hover-hint">Click to scroll or the underlined text to learn more</span>
         <div class="meta-row">
@@ -1790,6 +1791,7 @@
       });
     }
 
+    makeCarousel('bjarkeCard',  Array.from(document.querySelectorAll('#bjarkeCard img')));
     makeCarousel('galleryCard', Array.from(document.querySelectorAll('#galleryCard img')));
     makeCarousel('tngCard',     Array.from(document.querySelectorAll('#tngCard img')));
     makeCarousel('ferroCard',   Array.from(document.querySelectorAll('#ferroCard img')));
