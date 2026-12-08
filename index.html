@@ -1069,20 +1069,20 @@
     .bjarke-layout {
       position: absolute; inset: 0;
       display: flex; align-items: center; justify-content: flex-start;
-      gap: 8vw; padding: 0 5vw;
+      gap: 6vw; padding: 0 5vw;
     }
     .bjarke-copy { flex: 0 1 30vw; max-width: 30vw; color: #d51c8b; font-family: 'Satoshi', sans-serif; }
     .bjarke-copy h2 { font-weight: 400; font-size: clamp(28px, 3.4vw, 56px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 20px; }
     .bjarke-copy p { font-size: clamp(14px, 1.15vw, 18px); line-height: 1.5; margin: 0 0 14px; }
     .bjarke-site {
-      --bw: min(38vw, 62vh); flex: 0 0 auto; width: var(--bw); aspect-ratio: 4 / 5;
+      --bw: min(44vw, 70vh); flex: 0 0 auto; width: var(--bw); aspect-ratio: 14 / 15;
       overflow: hidden; border-radius: 10px; background: #fff;
       border: 1px solid rgba(0,0,0,0.12); box-shadow: 0 18px 50px rgba(0,0,0,0.10);
     }
     .bjarke-site img { display: block; width: 100%; height: auto; animation: bjarkeScroll 32s ease-in-out infinite alternate; will-change: transform; }
     @keyframes bjarkeScroll {
       0%, 6% { transform: translateY(0); }
-      94%, 100% { transform: translateY(calc(-100% + (var(--bw) * 1.25))); }
+      94%, 100% { transform: translateY(calc(-100% + (var(--bw) * 1.0714))); }
     }
     @media (prefers-reduced-motion: reduce) { .bjarke-site img { animation: none; } }
     @media (max-width: 800px) {
